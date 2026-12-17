@@ -203,6 +203,34 @@ def process_with_chunked_context(documents, query):
 
 The concept above illustrates how we might break large documents into manageable pieces and select only the most relevant parts for context. This approach can help work within context window limitations while still leveraging large knowledge bases.
 
+#### Practical Example: Selecting Relevant Chunks
+
+The `[:5]` slice selects up to five chunks with the highest relevance scores after sorting. For example, consider six chunks with illustrative relevance scores:
+
+```python
+scored_chunks = [
+    ("Configuration", 0.45),
+    ("Authentication", 0.95),
+    ("UI styling", 0.10),
+    ("API requests", 0.76),
+    ("Access tokens", 0.88),
+    ("Error handling", 0.61),
+]
+
+sorted_chunks = sorted(scored_chunks, key=lambda x: x[1], reverse=True)
+selected_chunks = [chunk for chunk, score in sorted_chunks[:5]]
+
+print(selected_chunks)
+```
+
+Expected output:
+
+```text
+['Authentication', 'Access tokens', 'API requests', 'Error handling', 'Configuration']
+```
+
+The lowest-scoring chunk, `UI styling`, is excluded. If fewer than five chunks are available, all available chunks are selected. The selection limit can be adjusted based on the application, although selecting a fixed number of chunks does not by itself guarantee that the context fits within the model's token limit.
+
 ### 3. Progressive Context Loading
 
 Loading context progressively as needed rather than all at once.
