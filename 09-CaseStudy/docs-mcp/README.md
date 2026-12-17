@@ -157,8 +157,6 @@ Here’s a example of how to set up the MCP server in VS Code:
 }
 ```
 
-</details>
-
 > For a detailed walkthrough with screenshots and step-by-step guide, see [`README.md`](./solution/scenario3/README.md).
 
 ![Scenario 3 Overview](./assets//step4-prompt-chat.png)
